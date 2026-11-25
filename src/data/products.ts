@@ -370,7 +370,7 @@ export const processedMeatProducts: ProcessedMeatProduct[] = [
   },
   {
     id: 'pm-002',
-    name: 'Deep-Frozen Prime Rabbit Cut Parts (1kg Pack)',
+    name: 'Deep-Frozen Prime Rabbit Cut Parts',
     slug: 'frozen-rabbit-cut-parts-1kg',
     category: 'processed-meat',
     meatType: 'cut-parts',
@@ -394,7 +394,7 @@ export const processedMeatProducts: ProcessedMeatProduct[] = [
     weightKg: 9.0,
     storageState: 'frozen',
     pricePerKg: 0,
-    description: 'Wholesale catering/family carton containing 5 dressed rabbits (approx. 9.0kg total). Insulated styrofoam packing with frozen ice gel packs for inter-state transit.',
+    description: 'Wholesale catering/family carton containing 5 dressed rabbits. Insulated styrofoam packing with frozen ice gel packs for inter-state transit.',
     price: 140000,
     images: ['/images/fresh-dressed-open.jpg', '/images/fresh-dressed-whole.png'],
     stockStatus: 'in-stock',

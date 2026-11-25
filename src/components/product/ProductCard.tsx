@@ -262,15 +262,23 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             <span
               style={{
                 fontSize: '0.7rem',
-                color: '#166534',
+                color: isOutOfStock ? '#b91c1c' : '#166534',
                 fontWeight: 600,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
               }}
             >
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
-              Ready for dispatch
+              <span
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: isOutOfStock ? '#dc2626' : '#16a34a',
+                  display: 'inline-block',
+                }}
+              />
+              {isOutOfStock ? 'Out of Stock' : 'Ready for dispatch'}
             </span>
           </div>
 
