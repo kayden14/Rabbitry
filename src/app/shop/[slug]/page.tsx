@@ -33,7 +33,6 @@ function ProductSpecs({ product }: { product: ReturnType<typeof getProductBySlug
       rows.push(
         { label: 'Breed', value: p.breed },
         { label: 'Age', value: `${p.ageMonths} months` },
-        { label: 'Weight', value: `${p.weightKg} kg` },
         { label: 'Sex', value: p.sex.charAt(0).toUpperCase() + p.sex.slice(1) },
         { label: 'Primary Use', value: p.primaryUse.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) },
         { label: 'Dewormed', value: p.dewormingStatus },
@@ -46,9 +45,8 @@ function ProductSpecs({ product }: { product: ReturnType<typeof getProductBySlug
       const p = product as ProcessedMeatProduct;
       rows.push(
         { label: 'Type', value: p.meatType === 'whole-dressed' ? 'Whole Dressed' : 'Cut Parts' },
-        { label: 'Weight', value: `${p.weightKg} kg` },
         { label: 'Storage State', value: p.storageState.charAt(0).toUpperCase() + p.storageState.slice(1) },
-        { label: 'Price per kg', value: formatNaira(p.pricePerKg) },
+        ...(p.pricePerKg > 0 ? [{ label: 'Price per kg', value: formatNaira(p.pricePerKg) }] : []),
       );
       break;
     }
