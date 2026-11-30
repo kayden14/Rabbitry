@@ -1231,6 +1231,7 @@ export default function HomePage() {
                 overflow: 'hidden',
                 border: '1px solid #e2e8f0',
                 boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+                background: '#ffffff',
               }}
             >
               <img
@@ -1238,6 +1239,19 @@ export default function HomePage() {
                 alt="Students arriving at Danethicals Rabbitry for industrial training"
                 style={{ width: '100%', height: '260px', objectFit: 'cover' }}
               />
+              <p
+                style={{
+                  textAlign: 'center',
+                  fontSize: '0.82rem',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                  padding: '10px 12px',
+                  margin: 0,
+                }}
+              >
+                Agricultural students arriving at Danethicals Rabbitry for industrial training orientation
+              </p>
             </div>
 
             <div
@@ -1246,6 +1260,7 @@ export default function HomePage() {
                 overflow: 'hidden',
                 border: '1px solid #e2e8f0',
                 boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+                background: '#ffffff',
               }}
             >
               <img
@@ -1253,6 +1268,19 @@ export default function HomePage() {
                 alt="Student group at Rabbitry entrance during farm visit"
                 style={{ width: '100%', height: '260px', objectFit: 'cover' }}
               />
+              <p
+                style={{
+                  textAlign: 'center',
+                  fontSize: '0.82rem',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                  padding: '10px 12px',
+                  margin: 0,
+                }}
+              >
+                Student group briefing at the Rabbitry entrance before practical farm tour
+              </p>
             </div>
 
             <div
@@ -1261,6 +1289,7 @@ export default function HomePage() {
                 overflow: 'hidden',
                 border: '1px solid #e2e8f0',
                 boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+                background: '#ffffff',
               }}
             >
               <img
@@ -1268,6 +1297,19 @@ export default function HomePage() {
                 alt="Students holding rabbits during hands-on training at Danethicals Rabbitry"
                 style={{ width: '100%', height: '260px', objectFit: 'cover' }}
               />
+              <p
+                style={{
+                  textAlign: 'center',
+                  fontSize: '0.82rem',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                  padding: '10px 12px',
+                  margin: 0,
+                }}
+              >
+                Hands-on rabbit handling, breed identification &amp; housing management session
+              </p>
             </div>
 
             <div
