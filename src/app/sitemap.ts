@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { allProducts } from '@/data/products';
+import { SITE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://rabbitry.ng';
+  const baseUrl = SITE_URL;
 
   const productUrls = allProducts.map((p) => ({
     url: `${baseUrl}/shop/${p.slug}`,
@@ -26,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/estimator`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guide`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,

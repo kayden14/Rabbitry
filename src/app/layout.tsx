@@ -1,36 +1,58 @@
 import type { Metadata, Viewport } from 'next';
 import '@/styles/globals.css';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://rabbitry.ng'),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: {
-    default: 'RABBITRY | Premium Rabbits, Meat & Farm Inputs — Ile-Ife, Nigeria',
-    template: '%s | RABBITRY',
+    default: 'RABBITRY | Buy Rabbits, Fresh & Lean Rabbit Meat, Rabbit Manure & Farm Inputs — Nigeria',
+    template: '%s | RABBITRY — Danethicals Limited',
   },
   description:
-    'Nigeria\'s premier rabbit farm. Buy live breeding stock, fresh processed meat, event catering, organic farm inputs, and custom cages. Based in Ile-Ife, Osun State. Nationwide delivery.',
+    'Nigeria\'s premier commercial rabbit farm by Danethicals Limited. Buy rabbits, fresh rabbit meat, lean rabbit meat, roasted barbeque rabbit, bush meat alternative, rabbit manure, organic products, and custom cages in Nigeria. Serving the Nigeria and global rabbit market from Ile-Ife.',
   keywords: [
-    'rabbit farm Nigeria', 'buy rabbits Ile-Ife', 'rabbit meat Nigeria',
-    'rabbit farming Osun State', 'organic rabbit urine fertilizer Nigeria',
-    'rabbit cages Nigeria', 'rabbit catering Nigeria', 'Danethicals Limited',
+    'buy rabbits',
+    'bush meat',
+    'fresh rabbit meat',
+    'rabbit in nigeria',
+    'global rabbit market',
+    'nigeria rabbit market',
+    'rabbit manure',
+    'organic product',
+    'lean rabbit meat',
+    'rabbit farm',
+    'rabbit buy sell',
+    'roasted barbeque rabbit',
+    'rabbit farm Nigeria',
+    'buy rabbits Ile-Ife',
+    'rabbit meat Nigeria',
+    'rabbit farming Osun State',
+    'organic rabbit urine fertilizer Nigeria',
+    'rabbit cages Nigeria',
+    'rabbit catering Nigeria',
+    'Danethicals Limited',
   ],
   authors: [{ name: 'Danethicals Limited' }],
   creator: 'Danethicals Limited',
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    url: 'https://rabbitry.ng',
+    url: SITE_URL,
     siteName: 'RABBITRY',
-    title: 'RABBITRY | Premium Rabbits, Meat & Farm Inputs — Nigeria',
-    description: 'Full-cycle commercial rabbit business — live stock, processed meat, catering, organic inputs, and cage fabrication. Nationwide delivery from Ile-Ife.',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'RABBITRY Farm — Ile-Ife Nigeria' }],
+    title: 'RABBITRY | Buy Rabbits, Fresh Rabbit Meat, Organic Rabbit Manure & Catering — Nigeria',
+    description:
+      'Full-cycle commercial rabbit farm in Nigeria — buy and sell live rabbits, fresh & lean rabbit meat, roasted barbeque rabbit, organic rabbit manure, and custom cages. Nationwide delivery.',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'RABBITRY Farm — Danethicals Limited, Ile-Ife Nigeria' }],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@Rabbitryrabbit',
     creator: '@Rabbitryrabbit',
-    title: 'RABBITRY | Premium Rabbits & Farm Produce — Nigeria',
-    description: 'Buy live rabbits, fresh meat, organic fertilizer, event catering & custom cages. Nationwide delivery.',
+    title: 'RABBITRY | Buy Rabbits, Fresh Rabbit Meat & Organic Inputs — Nigeria',
+    description: 'Buy rabbits, fresh & lean rabbit meat, roasted barbeque rabbit, organic rabbit manure & custom cages. Nationwide delivery.',
     images: ['/og-image.jpg'],
   },
   manifest: '/manifest.json',
@@ -58,11 +80,34 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'RABBITRY by Danethicals Limited',
+    description:
+      'Commercial rabbit farm in Nigeria. Buy rabbits, fresh and lean rabbit meat, roasted barbeque rabbit, rabbit manure, organic products, and custom battery cages.',
+    url: SITE_URL,
+    telephone: '+2347052335676',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Parakin-Obalufe Area',
+      addressLocality: 'Ile-Ife',
+      addressRegion: 'Osun State',
+      addressCountry: 'NG',
+    },
+    areaServed: 'NG',
+    sameAs: ['https://twitter.com/Rabbitryrabbit'],
+  };
+
   return (
     <html lang="en-NG">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body>
         {children}

@@ -58,14 +58,23 @@ export default function Navbar() {
               onMouseEnter={() => link.children && setActiveDropdown(link.href)}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <Link href={link.href} className={styles.navLink}>
+              <Link
+                href={link.href}
+                className={styles.navLink}
+                onClick={() => setActiveDropdown(null)}
+              >
                 {link.label}
                 {link.children && <span className={styles.chevron}>▾</span>}
               </Link>
               {link.children && activeDropdown === link.href && (
                 <div className={styles.dropdown}>
                   {link.children.map(child => (
-                    <Link key={child.href} href={child.href} className={styles.dropdownItem}>
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      className={styles.dropdownItem}
+                      onClick={() => setActiveDropdown(null)}
+                    >
                       {child.label}
                     </Link>
                   ))}

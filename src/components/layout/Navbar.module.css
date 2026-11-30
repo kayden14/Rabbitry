@@ -87,7 +87,7 @@
 /* Dropdown */
 .dropdown {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
   background: #fff;

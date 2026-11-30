@@ -268,8 +268,9 @@ export default function HomePage() {
                   maxWidth: '530px',
                 }}
               >
-                Full-cycle rabbit agribusiness, health-certified breeding stock, hygienically
-                dressed meat, gourmet event catering, organic fertilizer &amp; custom-welded
+                Nigeria&apos;s trusted rabbit farm for the Nigeria and global rabbit market — buy and
+                sell live rabbits, fresh &amp; lean rabbit meat (a healthy bush meat alternative),
+                roasted barbeque rabbit catering, organic rabbit manure products &amp; custom-welded
                 battery cages. Nationwide delivery from Ile-Ife, Osun State.
               </p>
 
@@ -671,8 +672,8 @@ export default function HomePage() {
               5 Specialized Commercial Divisions
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6 }}>
-              A fully integrated commercial agricultural platform catering to farmers, households, culinary caterers,
-              horticulturists, and researchers.
+              A fully integrated commercial rabbit farm serving the Nigeria rabbit market and global rabbit market — buy rabbits,
+              fresh &amp; lean rabbit meat, roasted barbeque rabbit catering, organic rabbit manure products, and farm equipment.
             </p>
           </div>
 
@@ -1220,7 +1221,7 @@ export default function HomePage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
               gap: '1.5rem',
             }}
           >
@@ -1267,15 +1268,43 @@ export default function HomePage() {
                 alt="Students holding rabbits during hands-on training at Danethicals Rabbitry"
                 style={{ width: '100%', height: '260px', objectFit: 'cover' }}
               />
+            </div>
+
+            <div
+              style={{
+                borderRadius: '12px',
+                overflow: 'hidden',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+                background: '#ffffff',
+              }}
+            >
+              <img
+                src="/images/training-visit-oau.jpg"
+                alt="Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience"
+                style={{ width: '100%', height: '260px', objectFit: 'cover' }}
+              />
               <p
                 style={{
                   textAlign: 'center',
-                  fontSize: '0.75rem',
+                  fontSize: '0.82rem',
+                  color: '#0f172a',
+                  fontWeight: 600,
+                  lineHeight: 1.4,
+                  padding: '10px 12px 4px',
+                  margin: 0,
+                }}
+              >
+                Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience
+              </p>
+              <p
+                style={{
+                  textAlign: 'center',
+                  fontSize: '0.72rem',
                   color: '#64748b',
                   fontWeight: 600,
-                  padding: '8px 0',
+                  padding: '2px 12px 10px',
                   margin: 0,
-                  background: '#ffffff',
                 }}
               >
                 Danethicals Limited

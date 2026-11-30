@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -22,6 +22,10 @@ function ShopContent() {
   const searchParams = useSearchParams();
   const catParam = searchParams.get('cat') as ProductCategory | null;
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>(catParam || 'all');
+
+  useEffect(() => {
+    setActiveCategory(catParam || 'all');
+  }, [catParam]);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [stockFilter, setStockFilter] = useState<'all' | 'in-stock'>('all');
