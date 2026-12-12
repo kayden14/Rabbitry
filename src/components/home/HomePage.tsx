@@ -49,6 +49,27 @@ const CATEGORIES = [
 
 const DISPATCH_RECORDS = [
   {
+    title: 'Whole Rabbit, Headless, Gutted, Skinless, trotter-off, Offal-free delivered to Victoria Island',
+    desc: 'Freshly dressed, hygienically weighed and packed whole rabbit carcasses dispatched to Victoria Island, Lagos.',
+    image: '/images/dressed-victoria-island.jpg',
+    tag: 'Victoria Island',
+    time: 'Recent',
+  },
+  {
+    title: 'Live Breeding & Grower Rabbits Weighed Before Dispatch',
+    desc: 'Healthy live rabbits weighed on our farm scale prior to inter-state delivery.',
+    image: '/images/live-rabbits-scale.jpg',
+    tag: 'Live Stock',
+    time: 'Recent',
+  },
+  {
+    title: 'Forage-Fed Live Rabbits in Galvanized Wire Housing',
+    desc: 'Naturally raised rabbits feeding on fresh farm greens inside heavy-gauge galvanized cages.',
+    image: '/images/live-rabbits-forage-cage.jpg',
+    tag: 'Farm Raised',
+    time: 'Recent',
+  },
+  {
     title: '24x New Zealand Whites Dispatched to Abeokuta, Ogun State',
     desc: 'Ventilated transit crates shipped via park courier from Ile-Ife. Received healthy by farm owner.',
     image: '/images/dispatch-crate.jpg',
