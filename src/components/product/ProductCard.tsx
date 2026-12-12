@@ -65,9 +65,13 @@ export default function ProductCard({ product, delay = 0 }: Props) {
           style={{
             position: 'relative',
             width: '100%',
-            height: '210px',
-            backgroundColor: '#f1f5f9',
+            height: '220px',
+            backgroundColor: '#ffffff',
             overflow: 'hidden',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '6px',
           }}
         >
           {/* Real Photo */}
@@ -78,7 +82,7 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
+              objectFit: 'contain',
               transition: 'transform 0.35s ease',
             }}
             className="product-image-zoom"

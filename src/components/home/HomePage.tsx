@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { WHATSAPP_NUMBER, PHONE_1, PHONE_2, formatNaira, FARM_LOCATION } from '@/lib/utils';
-import { featuredProducts } from '@/data/products';
+import { featuredProducts, equipmentProducts } from '@/data/products';
 import ProductCard from '@/components/product/ProductCard';
 import LeadMagnetModal from '@/components/ui/LeadMagnetModal';
 import FarmEstimatorWidget from '@/components/ui/FarmEstimatorWidget';
@@ -853,7 +853,10 @@ export default function HomePage() {
               gap: '1.5rem',
             }}
           >
-            {featuredProducts.slice(0, 8).map((product, idx) => (
+            {[
+              ...featuredProducts.slice(0, 8),
+              ...equipmentProducts.filter((p) => p.id === 'eq-007' || p.id === 'eq-008'),
+            ].map((product, idx) => (
               <ProductCard key={product.id} product={product} delay={idx * 0.05} />
             ))}
           </div>
@@ -901,7 +904,7 @@ export default function HomePage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
               gap: '1.5rem',
             }}
           >
@@ -914,13 +917,31 @@ export default function HomePage() {
                   border: '1px solid #e2e8f0',
                   overflow: 'hidden',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
+                  display: 'flex',
+                  flexDirection: 'column',
                 }}
               >
-                <div style={{ position: 'relative', height: '170px', width: '100%', background: '#e2e8f0' }}>
+                <div
+                  style={{
+                    position: 'relative',
+                    height: '240px',
+                    width: '100%',
+                    background: '#f8fafc',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '6px',
+                  }}
+                >
                   <img
                     src={item.image}
                     alt={item.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      borderRadius: '8px',
+                    }}
                   />
                   <span
                     style={{
