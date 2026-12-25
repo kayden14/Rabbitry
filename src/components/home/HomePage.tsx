@@ -1084,6 +1084,7 @@ export default function HomePage() {
                   fontWeight: 800,
                   lineHeight: 1.2,
                   marginBottom: '14px',
+                  color: '#ffffff',
                 }}
               >
                 Gourmet Rabbit Meat for Weddings, Burials & Banquets
@@ -1334,7 +1335,7 @@ export default function HomePage() {
               >
                 Danethicals Limited Headquarters
               </span>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '6px' }}>
+              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '6px', color: '#ffffff' }}>
                 Visit Our Rabbit Farm in Ile-Ife
               </h3>
               <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.7)', margin: 0 }}>
