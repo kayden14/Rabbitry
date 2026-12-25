@@ -25,12 +25,12 @@ export default function DeliveryTicker() {
     }}>
       {/* Gradient edges */}
       <div style={{
-        position: 'absolute', left: 0, top: 0, bottom: 0, width: 80,
+        position: 'absolute', left: 0, top: 0, bottom: 0, width: 48,
         background: 'linear-gradient(to right, var(--brand-green-dark), transparent)',
         zIndex: 2, pointerEvents: 'none',
       }} />
       <div style={{
-        position: 'absolute', right: 0, top: 0, bottom: 0, width: 80,
+        position: 'absolute', right: 0, top: 0, bottom: 0, width: 48,
         background: 'linear-gradient(to left, var(--brand-green-dark), transparent)',
         zIndex: 2, pointerEvents: 'none',
       }} />
@@ -42,9 +42,10 @@ export default function DeliveryTicker() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              marginRight: '3rem',
-              fontSize: '0.82rem',
-              color: 'rgba(255,255,255,0.8)',
+              marginRight: '3.5rem',
+              fontSize: '0.88rem',
+              fontWeight: 500,
+              color: '#ffffff',
               whiteSpace: 'nowrap',
             }}>
               <span style={{
