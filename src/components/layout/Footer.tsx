@@ -53,6 +53,7 @@ export default function Footer() {
                 { href:'/shop?cat=equipment', label:'Cages & Equipment' },
                 { href:'/estimator', label:'Farm Estimator Tool' },
                 { href:'/guide', label:'Free Farming Guide (PDF)' },
+                { href:'/escrow', label:'Escrow Services' },
               ].map(l => (
                 <li key={l.href}>
                   <Link href={l.href} style={{color:'rgba(255,255,255,0.65)',fontSize:'0.875rem',transition:'color 0.2s'}}
@@ -116,12 +117,17 @@ export default function Footer() {
           <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.8rem'}}>
             © {year} Danethicals Limited — RABBITRY. All rights reserved.
           </p>
-          <div style={{display:'flex',gap:'1.5rem'}}>
+          <div style={{display:'flex',gap:'1.5rem',flexWrap:'wrap'}}>
             {[
-              {href:'/privacy',label:'Privacy Policy'},
-              {href:'/terms',label:'Terms'},
+              {href:'/privacy-policy',label:'Privacy Policy / Notice'},
+              {href:'/refund-policy',label:'Return & Refund Policy'},
+              {href:'/escrow',label:'Escrow Services'},
             ].map(l => (
-              <Link key={l.href} href={l.href} style={{color:'rgba(255,255,255,0.4)',fontSize:'0.78rem',transition:'color 0.2s'}}>{l.label}</Link>
+              <Link key={l.href} href={l.href} style={{color:'rgba(255,255,255,0.75)',fontSize:'0.82rem',transition:'color 0.2s'}}
+                onMouseEnter={e => (e.currentTarget.style.color='#fff')}
+                onMouseLeave={e => (e.currentTarget.style.color='rgba(255,255,255,0.75)')}>
+                {l.label}
+              </Link>
             ))}
           </div>
         </div>

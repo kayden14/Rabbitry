@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@/styles/globals.css';
 import { SITE_URL } from '@/lib/site';
+import ContentProtection from '@/components/ui/ContentProtection';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -102,6 +103,16 @@ export default function RootLayout({
   return (
     <html lang="en-NG">
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9TL22KV" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
@@ -110,6 +121,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ContentProtection />
         {children}
       </body>
     </html>

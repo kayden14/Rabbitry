@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { href: '/estimator', label: 'Farm Estimator' },
   { href: '/guide', label: 'Free Guide' },
   { href: '/catering', label: 'Event Catering' },
+  { href: '/escrow', label: 'Escrow Services' },
 ];
 
 export default function Navbar() {

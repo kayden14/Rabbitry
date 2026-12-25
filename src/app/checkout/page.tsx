@@ -1112,6 +1112,18 @@ export default function CheckoutPage() {
                       </div>
                     </div>
 
+                    <p style={{ fontSize: '0.78rem', color: '#64748b', textAlign: 'center', margin: '0 0 12px' }}>
+                      By placing an order, you agree to our{' '}
+                      <Link href="/refund-policy" style={{ color: '#0f431f', fontWeight: 600, textDecoration: 'underline' }}>
+                        Return &amp; Refund Policy
+                      </Link>{' '}
+                      and{' '}
+                      <Link href="/privacy-policy" style={{ color: '#0f431f', fontWeight: 600, textDecoration: 'underline' }}>
+                        Privacy Notice
+                      </Link>
+                      .
+                    </p>
+
                     <div style={{ display: 'flex', gap: '10px' }}>
                       <button
                         type="button"
@@ -1263,6 +1275,18 @@ export default function CheckoutPage() {
                     <div style={{ textAlign: 'center', marginBottom: '20px', fontSize: '0.82rem', color: '#64748b' }}>
                       Supports Mastercard, Visa, Verve, Bank USSD (*737#, *894#, etc.), Bank Transfer, and Diaspora Cards.
                     </div>
+
+                    <p style={{ fontSize: '0.78rem', color: '#64748b', textAlign: 'center', margin: '0 0 12px' }}>
+                      By placing an order, you agree to our{' '}
+                      <Link href="/refund-policy" style={{ color: '#0f431f', fontWeight: 600, textDecoration: 'underline' }}>
+                        Return &amp; Refund Policy
+                      </Link>{' '}
+                      and{' '}
+                      <Link href="/privacy-policy" style={{ color: '#0f431f', fontWeight: 600, textDecoration: 'underline' }}>
+                        Privacy Notice
+                      </Link>
+                      .
+                    </p>
 
                     <div style={{ display: 'flex', gap: '10px' }}>
                       <button
