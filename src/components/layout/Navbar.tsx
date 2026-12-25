@@ -61,7 +61,7 @@ export default function Navbar() {
             >
               <Link
                 href={link.href}
-                className={styles.navLink}
+                className={`${styles.navLink} ${link.href === '/escrow' ? styles.escrowLink : ''}`}
                 onClick={() => setActiveDropdown(null)}
               >
                 {link.label}
@@ -124,7 +124,11 @@ export default function Navbar() {
         <div className={styles.drawerContent}>
           {NAV_LINKS.map(link => (
             <div key={link.href}>
-              <Link href={link.href} className={styles.mobileLink} onClick={() => setOpen(false)}>
+              <Link
+                href={link.href}
+                className={`${styles.mobileLink} ${link.href === '/escrow' ? styles.mobileEscrowLink : ''}`}
+                onClick={() => setOpen(false)}
+              >
                 {link.label}
               </Link>
               {link.children && (

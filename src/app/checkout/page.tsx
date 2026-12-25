@@ -72,7 +72,7 @@ export default function CheckoutPage() {
     const sw = ['Lagos', 'Ogun', 'Oyo', 'Osun', 'Ondo', 'Ekiti'];
     const ss_se = ['Delta', 'Edo', 'Rivers', 'Bayelsa', 'Akwa Ibom', 'Cross River', 'Anambra', 'Enugu', 'Imo', 'Abia', 'Ebonyi'];
     if (sw.includes(state)) {
-      return '₦3,500 – ₦5,000 (Southwest Transit Hub)';
+      return '₦5,000 – ₦10,000 (Southwest Transit Hub)';
     } else if (ss_se.includes(state)) {
       return '₦6,000 – ₦8,500 (Eastern/Niger-Delta Park Express)';
     } else {
@@ -628,8 +628,8 @@ export default function CheckoutPage() {
                         <p style={{ margin: '4px 0 0' }}>
                           Due to prevailing pump fuel prices, freight is not hardcoded. Standard transit to{' '}
                           <strong>{form.state}</strong> typically averages{' '}
-                          <strong>{getZoneEstimate(form.state)}</strong> via park dispatch. Transport fee is confirmed
-                          upon order review.
+                          <strong>{getZoneEstimate(form.state)}</strong> via park dispatch, and may increase
+                          depending on order volume. Transport fee is confirmed upon order review.
                         </p>
                       </div>
                     </div>

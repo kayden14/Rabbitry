@@ -82,6 +82,49 @@
   background: rgba(26,92,42,0.07);
 }
 
+.escrowLink {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  padding: 0.45rem 1rem !important;
+  margin-left: 0.25rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.35);
+  animation: escrowFlash 1.8s ease-in-out infinite;
+}
+
+.escrowLink:hover {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.mobileEscrowLink {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  margin-top: 0.5rem;
+  text-align: center;
+  animation: escrowFlash 1.8s ease-in-out infinite;
+}
+
+.mobileEscrowLink:hover {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+}
+
+@keyframes escrowFlash {
+  0%, 100% {
+    background-color: #dc2626;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  50% {
+    background-color: #991b1b;
+    box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.45);
+  }
+}
+
 .chevron { font-size: 0.7rem; opacity: 0.6; }
 
 /* Dropdown */
