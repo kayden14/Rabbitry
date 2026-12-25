@@ -421,25 +421,17 @@ h4, h5, h6 {
 
 /* ─── Marquee / Ticker ──────────────────────────────────────── */
 .marquee-track {
-  overflow: hidden;
+  overflow-x: hidden;
   white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.marquee-track::-webkit-scrollbar {
+  display: none;
 }
 .marquee-inner {
   display: inline-flex;
   align-items: center;
-  animation: marquee 65s linear infinite;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-font-smoothing: subpixel-antialiased;
-}
-.marquee-track:hover .marquee-inner {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
 }
 
 /* ─── Toast notification ────────────────────────────────────── */
