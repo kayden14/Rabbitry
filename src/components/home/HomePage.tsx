@@ -1223,9 +1223,9 @@ export default function HomePage() {
       </section>
 
       {/* ── TRAINING / INTERNSHIP / INDUSTRIAL EXPERIENCE ────────── */}
-      <section style={{ padding: '4.5rem 0', background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+      <section className="training-section" style={{ padding: '4.5rem 0', background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 3rem' }}>
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem' }}>
             <span
               style={{
                 fontSize: '0.75rem',
@@ -1244,7 +1244,7 @@ export default function HomePage() {
             </span>
             <h2
               style={{
-                fontSize: 'clamp(1.75rem, 3.5vw, 2.4rem)',
+                fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontWeight: 800,
                 color: '#0f172a',
@@ -1260,139 +1260,48 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
-              gap: '1.5rem',
-            }}
-          >
-            <div
-              style={{
-                borderRadius: '12px',
-                overflow: 'hidden',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
-                background: '#ffffff',
-              }}
-            >
-              <img
-                src="/images/training-visit-1.jpg"
-                alt="Students arriving at Danethicals Rabbitry for industrial training"
-                style={{ width: '100%', height: '260px', objectFit: 'cover' }}
-              />
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontSize: '0.82rem',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  padding: '10px 12px',
-                  margin: 0,
-                }}
-              >
-                Agricultural students arriving at Danethicals Rabbitry for industrial training orientation
-              </p>
+          <div className="training-grid">
+            <div className="training-card">
+              <div className="training-img-wrap">
+                <img
+                  src="/images/training-visit-1.jpg"
+                  alt="Students arriving at Danethicals Rabbitry for industrial training"
+                />
+              </div>
+              <div className="training-caption">
+                <p>
+                  Agricultural students arriving at Danethicals Rabbitry for industrial training orientation
+                </p>
+              </div>
             </div>
 
-            <div
-              style={{
-                borderRadius: '12px',
-                overflow: 'hidden',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
-                background: '#ffffff',
-              }}
-            >
-              <img
-                src="/images/training-visit-2.jpg"
-                alt="Student group at Rabbitry entrance during farm visit"
-                style={{ width: '100%', height: '260px', objectFit: 'cover' }}
-              />
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontSize: '0.82rem',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  padding: '10px 12px',
-                  margin: 0,
-                }}
-              >
-                Student group briefing at the Rabbitry entrance before practical farm tour
-              </p>
+            <div className="training-card">
+              <div className="training-img-wrap">
+                <img
+                  src="/images/training-visit-3.jpg"
+                  alt="Students holding rabbits during hands-on training at Danethicals Rabbitry"
+                />
+              </div>
+              <div className="training-caption">
+                <p>
+                  Hands-on rabbit handling, breed identification &amp; housing management session
+                </p>
+              </div>
             </div>
 
-            <div
-              style={{
-                borderRadius: '12px',
-                overflow: 'hidden',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
-                background: '#ffffff',
-              }}
-            >
-              <img
-                src="/images/training-visit-3.jpg"
-                alt="Students holding rabbits during hands-on training at Danethicals Rabbitry"
-                style={{ width: '100%', height: '260px', objectFit: 'cover' }}
-              />
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontSize: '0.82rem',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  padding: '10px 12px',
-                  margin: 0,
-                }}
-              >
-                Hands-on rabbit handling, breed identification &amp; housing management session
-              </p>
-            </div>
-
-            <div
-              style={{
-                borderRadius: '12px',
-                overflow: 'hidden',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.04)',
-                background: '#ffffff',
-              }}
-            >
-              <img
-                src="/images/training-visit-oau.jpg"
-                alt="Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience"
-                style={{ width: '100%', height: '260px', objectFit: 'cover' }}
-              />
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontSize: '0.82rem',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  padding: '10px 12px 4px',
-                  margin: 0,
-                }}
-              >
-                Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience
-              </p>
-              <p
-                style={{
-                  textAlign: 'center',
-                  fontSize: '0.72rem',
-                  color: '#64748b',
-                  fontWeight: 600,
-                  padding: '2px 12px 10px',
-                  margin: 0,
-                }}
-              >
-                Danethicals Limited
-              </p>
+            <div className="training-card">
+              <div className="training-img-wrap">
+                <img
+                  src="/images/training-visit-oau.jpg"
+                  alt="Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience"
+                />
+              </div>
+              <div className="training-caption">
+                <p>
+                  Faculty of Agriculture (Obafemi Awolowo University) Students visit to the Rabbitry on industrial experience
+                </p>
+                <span>Danethicals Limited</span>
+              </div>
             </div>
           </div>
         </div>
