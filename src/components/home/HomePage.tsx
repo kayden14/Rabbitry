@@ -1375,6 +1375,7 @@ export default function HomePage() {
                 src: '/images/precision-scaling.jpg',
                 title: 'Digital Precision Scaling (2.515 kg)',
                 sub: 'Verified digital live & dressed weight accuracy',
+                contain: true,
               },
               {
                 src: '/images/catfish-pond.jpg',
@@ -1391,10 +1392,14 @@ export default function HomePage() {
                 title: 'Oven-Smoked African Catfish',
                 sub: 'Hygienically cured & golden oven-dried',
               },
-            ].map((photo, idx) => (
+            ].map((photo: { src: string; title: string; sub: string; contain?: boolean }, idx) => (
               <div key={idx} className="training-card">
                 <div className="training-img-wrap">
-                  <img src={photo.src} alt={photo.title} />
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    style={photo.contain ? { objectFit: 'contain', background: '#f8fafc' } : undefined}
+                  />
                 </div>
                 <div className="training-caption">
                   <p>{photo.title}</p>
