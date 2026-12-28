@@ -60,11 +60,7 @@ export default function EscrowPage() {
                 style={{
                   width: 74,
                   height: 74,
-                  borderRadius: '14px',
                   objectFit: 'contain',
-                  padding: '4px',
-                  background: '#ffffff',
-                  border: '2px solid rgba(246,199,61,0.6)',
                   flexShrink: 0,
                 }}
               />
