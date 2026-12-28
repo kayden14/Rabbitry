@@ -14,9 +14,9 @@ export default function Footer() {
           <div>
             <div style={{display:'flex',alignItems:'center',gap:'0.65rem',marginBottom:'1rem'}}>
               <img
-                src="/images/danethicals-logo.jpg"
+                src="/images/danethicals-logo.png"
                 alt="Danethicals Limited Logo"
-                style={{width:46,height:46,borderRadius:'10px',objectFit:'cover',background:'#fff',border:'1px solid rgba(246,199,61,0.45)',flexShrink:0}}
+                style={{width:48,height:48,borderRadius:'10px',objectFit:'contain',padding:'3px',background:'#fff',border:'1px solid rgba(246,199,61,0.45)',flexShrink:0}}
               />
               <span style={{fontFamily:"'Playfair Display',serif",fontSize:'1.75rem',fontWeight:800,letterSpacing:'0.05em'}}>
                 RABBIT<span style={{color:'var(--brand-gold)'}}>RY</span>

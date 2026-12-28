@@ -55,13 +55,14 @@ export default function EscrowPage() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '1rem' }}>
               <img
-                src="/images/danethicals-logo.jpg"
+                src="/images/danethicals-logo.png"
                 alt="Danethicals Limited Official Logo"
                 style={{
-                  width: 72,
-                  height: 72,
+                  width: 74,
+                  height: 74,
                   borderRadius: '14px',
-                  objectFit: 'cover',
+                  objectFit: 'contain',
+                  padding: '4px',
                   background: '#ffffff',
                   border: '2px solid rgba(246,199,61,0.6)',
                   flexShrink: 0,

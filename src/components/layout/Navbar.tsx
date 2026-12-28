@@ -42,14 +42,13 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className={styles.logo}>
           <img
-            src="/images/danethicals-logo.jpg"
+            src="/images/danethicals-logo.png"
             alt="Danethicals Limited Logo"
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: '10px',
-              objectFit: 'cover',
-              border: '1px solid rgba(201,138,18,0.35)',
+              width: 44,
+              height: 44,
+              borderRadius: '8px',
+              objectFit: 'contain',
               flexShrink: 0,
             }}
           />
