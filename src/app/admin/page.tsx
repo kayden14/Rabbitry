@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { formatNaira, WHATSAPP_NUMBER, PHONE_1, BANK_ACCOUNT_NUMBER, BANK_NAME } from '@/lib/utils';
 import { allProducts as initialProducts } from '@/data/products';
-import { Product } from '@/types';
+import { Product, StockStatus } from '@/types';
 
 interface Order {
   id: string;
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
   // Product edit modal
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [productPrice, setProductPrice] = useState<string>('');
-  const [productStock, setProductStock] = useState<'in-stock' | 'out-of-stock' | 'pre-order'>('in-stock');
+  const [productStock, setProductStock] = useState<StockStatus>('in-stock');
 
   // Check existing session on load
   useEffect(() => {
@@ -1328,7 +1328,7 @@ export default function AdminDashboard() {
                 </label>
                 <select
                   value={productStock}
-                  onChange={(e) => setProductStock(e.target.value as 'in-stock' | 'out-of-stock' | 'pre-order')}
+                  onChange={(e) => setProductStock(e.target.value as StockStatus)}
                   style={{
                     width: '100%',
                     padding: '9px 12px',
@@ -1340,6 +1340,7 @@ export default function AdminDashboard() {
                   }}
                 >
                   <option value="in-stock">In Stock</option>
+                  <option value="coming-soon">Coming Soon</option>
                   <option value="out-of-stock">Out of Stock</option>
                 </select>
               </div>

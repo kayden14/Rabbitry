@@ -8,7 +8,7 @@ export type ProductCategory =
   | 'equipment'
   | 'fishery';
 
-export type StockStatus = 'in-stock' | 'out-of-stock' | 'pre-order';
+export type StockStatus = 'in-stock' | 'out-of-stock' | 'pre-order' | 'coming-soon';
 
 export interface BaseProduct {
   id: string;
@@ -17,6 +17,7 @@ export interface BaseProduct {
   category: ProductCategory;
   description: string;
   price: number;
+  priceMax?: number;
   images: string[];
   videoUrl?: string;
   stockStatus: StockStatus;

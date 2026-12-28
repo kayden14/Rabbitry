@@ -28,16 +28,21 @@ export default function ProductCard({ product, delay = 0 }: Props) {
   const addItem = useCartStore((s) => s.addItem);
 
   const isOutOfStock = product.stockStatus === 'out-of-stock';
+  const isComingSoon = product.stockStatus === 'coming-soon';
+  const isUnavailable = isOutOfStock || isComingSoon;
   const badge = getCategoryBadge(product.category);
+  const priceDisplay = product.priceMax
+    ? `${formatNaira(product.price)} – ${formatNaira(product.priceMax)}`
+    : formatNaira(product.price);
 
   const waText = encodeURIComponent(
-    `Hello RABBITRY Danethicals,\n\nI want to order: *${product.name}*\nPrice: ${formatNaira(product.price)}\nStock Status: ${product.stockStatus}\n\nPlease confirm availability and dispatch fee to my state.`
+    `Hello RABBITRY Danethicals,\n\nI want to order: *${product.name}*\nPrice: ${priceDisplay}\nStock Status: ${product.stockStatus}\n\nPlease confirm availability and dispatch fee to my state.`
   );
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isOutOfStock) return;
+    if (isUnavailable) return;
     addItem(product, 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
@@ -189,12 +194,12 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             )}
           </div>
 
-          {isOutOfStock && (
+          {isUnavailable && (
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'rgba(15, 23, 42, 0.65)',
+                background: 'rgba(15, 23, 42, 0.58)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -203,17 +208,17 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             >
               <span
                 style={{
-                  background: '#b91c1c',
+                  background: isComingSoon ? '#d97706' : '#b91c1c',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '0.75rem',
-                  padding: '4px 12px',
+                  padding: '5px 14px',
                   borderRadius: '4px',
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                 }}
               >
-                Out of Stock
+                {isComingSoon ? 'Coming Soon' : 'Out of Stock'}
               </span>
             </div>
           )}
@@ -253,10 +258,10 @@ export default function ProductCard({ product, delay = 0 }: Props) {
 
         {/* Price & Action Row */}
         <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #f1f5f9' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
             <div>
-              <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f431f' }}>
-                {formatNaira(product.price)}
+              <span style={{ fontSize: product.priceMax ? '1rem' : '1.15rem', fontWeight: 800, color: '#0f431f' }}>
+                {priceDisplay}
               </span>
               {product.category === 'processed-meat' && (product as ProcessedMeatProduct).pricePerKg > 0 && (
                 <span style={{ fontSize: '0.72rem', color: '#64748b', marginLeft: '4px' }}>
@@ -267,7 +272,7 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             <span
               style={{
                 fontSize: '0.7rem',
-                color: isOutOfStock ? '#b91c1c' : '#166534',
+                color: isOutOfStock ? '#b91c1c' : isComingSoon ? '#b45309' : '#166534',
                 fontWeight: 600,
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -279,11 +284,11 @@ export default function ProductCard({ product, delay = 0 }: Props) {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  background: isOutOfStock ? '#dc2626' : '#16a34a',
+                  background: isOutOfStock ? '#dc2626' : isComingSoon ? '#d97706' : '#16a34a',
                   display: 'inline-block',
                 }}
               />
-              {isOutOfStock ? 'Out of Stock' : 'Ready for dispatch'}
+              {isOutOfStock ? 'Out of Stock' : isComingSoon ? 'Coming Soon' : 'Ready for dispatch'}
             </span>
           </div>
 
@@ -291,16 +296,16 @@ export default function ProductCard({ product, delay = 0 }: Props) {
             <button
               type="button"
               onClick={handleAddToCart}
-              disabled={isOutOfStock}
+              disabled={isUnavailable}
               style={{
-                background: added ? '#15803d' : isOutOfStock ? '#cbd5e1' : '#0f431f',
-                color: '#ffffff',
+                background: added ? '#15803d' : isUnavailable ? '#cbd5e1' : '#0f431f',
+                color: isUnavailable ? '#475569' : '#ffffff',
                 border: 'none',
                 borderRadius: '6px',
                 padding: '9px 12px',
                 fontSize: '0.82rem',
                 fontWeight: 600,
-                cursor: isOutOfStock ? 'not-allowed' : 'pointer',
+                cursor: isUnavailable ? 'not-allowed' : 'pointer',
                 transition: 'background-color 0.2s ease',
                 display: 'flex',
                 alignItems: 'center',
@@ -308,7 +313,7 @@ export default function ProductCard({ product, delay = 0 }: Props) {
                 gap: '6px',
               }}
             >
-              {added ? 'Added to Cart ✓' : 'Add to Cart'}
+              {added ? 'Added to Cart ✓' : isComingSoon ? 'Coming Soon' : 'Add to Cart'}
             </button>
 
             <a

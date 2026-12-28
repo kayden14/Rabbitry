@@ -233,13 +233,13 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
             <div>
               <div style={{ marginBottom: '0.75rem' }}>
                 <span style={{
-                  background: product.stockStatus === 'in-stock' ? '#dcfce7' : '#fee2e2',
-                  color: product.stockStatus === 'in-stock' ? '#15803d' : '#dc2626',
+                  background: product.stockStatus === 'in-stock' ? '#dcfce7' : product.stockStatus === 'coming-soon' ? '#fef3c7' : '#fee2e2',
+                  color: product.stockStatus === 'in-stock' ? '#15803d' : product.stockStatus === 'coming-soon' ? '#b45309' : '#dc2626',
                   fontSize: '0.75rem', fontWeight: 700,
                   padding: '0.25rem 0.75rem',
                   borderRadius: '999px',
                 }}>
-                  {product.stockStatus === 'in-stock' ? '● In Stock' : '● Out of Stock'}
+                  {product.stockStatus === 'in-stock' ? '● In Stock' : product.stockStatus === 'coming-soon' ? '● Coming Soon' : '● Out of Stock'}
                 </span>
               </div>
 
@@ -261,7 +261,7 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
                 color: 'var(--brand-green)',
                 marginBottom: '1.5rem',
               }}>
-                {formatNaira(product.price)}
+                {product.priceMax ? `${formatNaira(product.price)} – ${formatNaira(product.priceMax)}` : formatNaira(product.price)}
               </div>
 
               <p style={{ color: 'var(--gray-600)', lineHeight: 1.8, marginBottom: '2rem', fontSize: '0.95rem' }}>
@@ -319,15 +319,21 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginBottom: '2rem' }}>
                 <button
                   onClick={handleAddToCart}
-                  disabled={product.stockStatus === 'out-of-stock'}
+                  disabled={product.stockStatus === 'out-of-stock' || product.stockStatus === 'coming-soon'}
                   className="btn btn-primary btn-lg prod-detail-cta"
                   style={{
                     width: '100%', justifyContent: 'center',
-                    background: added ? 'linear-gradient(135deg,#16a34a,#22c55e)' : undefined,
+                    background: added ? 'linear-gradient(135deg,#16a34a,#22c55e)' : product.stockStatus === 'coming-soon' ? '#cbd5e1' : undefined,
+                    color: product.stockStatus === 'coming-soon' ? '#475569' : undefined,
+                    cursor: product.stockStatus === 'coming-soon' || product.stockStatus === 'out-of-stock' ? 'not-allowed' : undefined,
                     transition: 'all 0.3s ease',
                   }}
                 >
-                  {added ? '✓ Added to Cart!' : `🛒 Add to Cart — ${formatNaira(product.price * qty)}`}
+                  {added
+                    ? '✓ Added to Cart!'
+                    : product.stockStatus === 'coming-soon'
+                      ? '⏳ Coming Soon'
+                      : `🛒 Add to Cart — ${formatNaira(product.price * qty)}`}
                 </button>
 
                 <a
