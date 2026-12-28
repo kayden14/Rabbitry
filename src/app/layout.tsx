@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     'organic rabbit urine fertilizer Nigeria',
     'rabbit cages Nigeria',
     'rabbit catering Nigeria',
+    'catfish farming Nigeria',
+    'buy catfish Nigeria',
     'Danethicals Limited',
   ],
   authors: [{ name: 'Danethicals Limited' }],

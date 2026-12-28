@@ -13,7 +13,9 @@ const NAV_LINKS = [
     { href: '/shop?cat=catering', label: 'Culinary & Event Catering' },
     { href: '/shop?cat=by-products', label: 'Organic By-Products & Inputs' },
     { href: '/shop?cat=equipment', label: 'Equipment & Cages' },
+    { href: '/shop?cat=fishery', label: 'Fishery (Catfish Farming & Sale)' },
   ]},
+  { href: '/fishery', label: 'Fishery' },
   { href: '/estimator', label: 'Farm Estimator' },
   { href: '/guide', label: 'Free Guide' },
   { href: '/catering', label: 'Event Catering' },
@@ -39,7 +41,18 @@ export default function Navbar() {
       <div className={`container ${styles.inner}`}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <span className={styles.logoIcon}>🐇</span>
+          <img
+            src="/images/danethicals-logo.jpg"
+            alt="Danethicals Limited Logo"
+            style={{
+              width: 42,
+              height: 42,
+              borderRadius: '10px',
+              objectFit: 'cover',
+              border: '1px solid rgba(201,138,18,0.35)',
+              flexShrink: 0,
+            }}
+          />
           <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <span className={styles.logoText}>
               RABBIT<span className={styles.logoAccent}>RY</span>

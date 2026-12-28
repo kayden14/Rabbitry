@@ -5,7 +5,8 @@ export type ProductCategory =
   | 'processed-meat'
   | 'catering'
   | 'by-products'
-  | 'equipment';
+  | 'equipment'
+  | 'fishery';
 
 export type StockStatus = 'in-stock' | 'out-of-stock' | 'pre-order';
 
@@ -86,12 +87,24 @@ export interface EquipmentProduct extends BaseProduct {
   materialSpec?: string;
 }
 
+// Category 6: Fishery (Catfish Farming & Sale)
+export type FisheryType = 'live-catfish' | 'smoked-catfish' | 'fingerlings' | 'pond-setup';
+
+export interface FisheryProduct extends BaseProduct {
+  category: 'fishery';
+  fisheryType: FisheryType;
+  species: string;
+  sizeGrade?: string;
+  packagingNote?: string;
+}
+
 export type Product =
   | LiveStockProduct
   | ProcessedMeatProduct
   | CateringProduct
   | ByProductItem
-  | EquipmentProduct;
+  | EquipmentProduct
+  | FisheryProduct;
 
 // ─── Cart Types ───────────────────────────────────────────────────────────────
 

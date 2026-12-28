@@ -45,9 +45,23 @@ const CATEGORIES = [
     href: '/shop?cat=equipment',
     tag: 'Custom Welded',
   },
+  {
+    image: '/images/catfish-fresh.jpg',
+    title: 'Fishery (Catfish Farming & Sale)',
+    desc: 'Live table-size African catfish, oven-smoked catfish packs & healthy hatchery juveniles from our ponds.',
+    href: '/fishery',
+    tag: 'Catfish Farming & Sale',
+  },
 ];
 
 const DISPATCH_RECORDS = [
+  {
+    title: 'Precision Digital Scaling Before Every Dispatch',
+    desc: 'Every live rabbit and dressed order is weighed on calibrated digital scales (2.515 kg shown) for exact, transparent pricing.',
+    image: '/images/precision-scaling.jpg',
+    tag: 'Precision Scaling',
+    time: 'Verified Weight',
+  },
   {
     title: 'Whole Rabbit, Headless, Gutted, Skinless, trotter-off, Offal-free delivered to Victoria Island',
     desc: 'Freshly dressed, hygienically weighed and packed whole rabbit carcasses dispatched to Victoria Island, Lagos.',
@@ -690,7 +704,7 @@ export default function HomePage() {
                 marginBottom: '12px',
               }}
             >
-              5 Specialized Commercial Divisions
+              6 Specialized Commercial Divisions
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6 }}>
               A fully integrated commercial rabbit farm serving the Nigeria rabbit market and global rabbit market — buy rabbits,
@@ -1304,6 +1318,90 @@ export default function HomePage() {
                 <span>Danethicals Limited</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PHOTO GALLERY (GROUPED PELTS, PRECISION SCALING & CATFISH) ── */}
+      <section id="photo-gallery" style={{ padding: '4.5rem 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem' }}>
+            <span
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: '#082e11',
+                background: '#e2f4e8',
+                padding: '4px 12px',
+                borderRadius: '4px',
+                display: 'inline-block',
+                marginBottom: '10px',
+              }}
+            >
+              Photo Gallery
+            </span>
+            <h2
+              style={{
+                fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontWeight: 800,
+                color: '#0f172a',
+                lineHeight: 1.25,
+                marginBottom: '10px',
+              }}
+            >
+              Farm, Slow-Tanned Pelts &amp; Fishery Gallery
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6 }}>
+              Grouped batch views of our 7 days slow-tanned rabbit pelts, digital precision scaling, and commercial catfish ponds.
+            </p>
+          </div>
+
+          <div className="training-grid">
+            {[
+              {
+                src: '/images/rabbit-pelt-assorted.jpg',
+                title: '7 Days Slow-Tanned Rabbit Pelts — Grouped Assorted Batch',
+                sub: 'Natural white, brown & bi-color fur collection',
+              },
+              {
+                src: '/images/rabbit-pelt-backing-all.jpg',
+                title: 'Slow-Tanned Rabbit Pelts — Leather Backing Batch',
+                sub: 'Cleanly cured, supple leather reverse side',
+              },
+              {
+                src: '/images/precision-scaling.jpg',
+                title: 'Digital Precision Scaling (2.515 kg)',
+                sub: 'Verified digital live & dressed weight accuracy',
+              },
+              {
+                src: '/images/catfish-pond.jpg',
+                title: 'Commercial Catfish Farming — Concrete Ponds',
+                sub: 'African catfish (Clarias gariepinus) feeding',
+              },
+              {
+                src: '/images/catfish-fresh.jpg',
+                title: 'Freshly Harvested Table-Size Catfish',
+                sub: 'Ready for live pickup or dressed dispatch',
+              },
+              {
+                src: '/images/catfish-smoked.jpg',
+                title: 'Oven-Smoked African Catfish',
+                sub: 'Hygienically cured & golden oven-dried',
+              },
+            ].map((photo, idx) => (
+              <div key={idx} className="training-card">
+                <div className="training-img-wrap">
+                  <img src={photo.src} alt={photo.title} />
+                </div>
+                <div className="training-caption">
+                  <p>{photo.title}</p>
+                  <span>{photo.sub}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

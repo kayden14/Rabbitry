@@ -1,4 +1,4 @@
-import { LiveStockProduct, ProcessedMeatProduct, CateringProduct, ByProductItem, EquipmentProduct, Product } from '@/types';
+import { LiveStockProduct, ProcessedMeatProduct, CateringProduct, ByProductItem, EquipmentProduct, FisheryProduct, Product } from '@/types';
 
 export const liveStockProducts: LiveStockProduct[] = [
   {
@@ -582,28 +582,27 @@ export const byProducts: ByProductItem[] = [
   },
   {
     id: 'bp-003',
-    name: '7 Days Slow-Tanned Rabbit Pelt',
+    name: '7 Days Slow-Tanned Rabbit Pelt (Single Pelt)',
     slug: 'cured-natural-rabbit-fur-pelt',
     category: 'by-products',
     byProductType: 'cured-fur',
     weightKg: 0.3,
     applicationGuide: 'Keep dry. Dust gently with dry cloth. Used for craft tailoring, luxury hat linings, slippers, and artisanal leather accessories.',
-    description: '7 days slow-tanned natural rabbit pelts in assorted natural colours (white/cream, dark brown/black, and brown-and-white) with supple leather backing and dense, lustrous fur.',
+    description: 'Single 7 days slow-tanned natural rabbit pelt with supple leather backing and dense, lustrous natural fur (price is per single pelt).',
     price: 7500,
     images: [
-      '/images/rabbit-pelt-assorted.jpg',
+      '/images/rabbit-fur.jpg',
       '/images/rabbit-pelt-white-1.jpg',
       '/images/rabbit-pelt-brown.jpg',
       '/images/rabbit-pelt-white-2.jpg',
       '/images/rabbit-pelt-bicolor.jpg',
-      '/images/rabbit-pelt-backing-all.jpg',
       '/images/rabbit-pelt-backing-detail-1.jpg',
       '/images/rabbit-pelt-backing-detail-2.jpg',
     ],
     stockStatus: 'in-stock',
     featured: false,
     createdAt: '2026-01-01T00:00:00Z',
-    updatedAt: '2026-12-25T00:00:00Z',
+    updatedAt: '2026-12-28T00:00:00Z',
   },
   {
     id: 'bp-006',
@@ -763,12 +762,84 @@ export const equipmentProducts: EquipmentProduct[] = [
   },
 ];
 
+export const fisheryProducts: FisheryProduct[] = [
+  {
+    id: 'fish-001',
+    name: 'Fresh Table-Size African Catfish',
+    slug: 'fresh-table-size-african-catfish',
+    category: 'fishery',
+    fisheryType: 'live-catfish',
+    species: 'African Catfish (Clarias gariepinus)',
+    sizeGrade: 'Table Size (1.0 – 1.5 kg avg)',
+    packagingNote: 'Live aerated transit basin or dressed on ice for Lagos, Ibadan, Ife & inter-state delivery.',
+    description: 'Healthy, firm-flesh table-size African catfish raised in clean concrete aquaculture ponds on floating protein-rich feed. Available live or freshly dressed.',
+    price: 4500,
+    images: ['/images/catfish-fresh.jpg'],
+    stockStatus: 'in-stock',
+    featured: true,
+    createdAt: '2026-12-28T00:00:00Z',
+    updatedAt: '2026-12-28T00:00:00Z',
+  },
+  {
+    id: 'fish-002',
+    name: 'Oven-Smoked Whole African Catfish Pack',
+    slug: 'oven-smoked-african-catfish-pack',
+    category: 'fishery',
+    fisheryType: 'smoked-catfish',
+    species: 'African Catfish (Clarias gariepinus)',
+    sizeGrade: 'Jumbo Folded Smoked Pack',
+    packagingNote: 'Hygienically de-slimed, oven-dried, and vacuum-packed for long shelf life & nationwide courier.',
+    description: 'Clean, sand-free, slow oven-smoked African catfish with rich golden-brown finish and firm flaky texture. Ready for soups, stews, and bulk export.',
+    price: 18000,
+    images: ['/images/catfish-smoked.jpg'],
+    stockStatus: 'in-stock',
+    featured: true,
+    createdAt: '2026-12-28T00:00:00Z',
+    updatedAt: '2026-12-28T00:00:00Z',
+  },
+  {
+    id: 'fish-003',
+    name: 'African Catfish Juveniles & Fingerlings (100 Pack)',
+    slug: 'african-catfish-juveniles-100-pack',
+    category: 'fishery',
+    fisheryType: 'fingerlings',
+    species: 'African Catfish (Clarias gariepinus)',
+    sizeGrade: 'Post-Fingerlings / Juveniles (8–12 cm)',
+    packagingNote: 'Packed in oxygenated poly-bags with clean hatchery water for safe farm-to-farm transport.',
+    description: 'Fast-growing, disease-free African catfish juveniles and fingerlings bred from superior broodstock for high survival and rapid feed conversion.',
+    price: 15000,
+    images: ['/images/catfish-fingerlings.jpg'],
+    stockStatus: 'in-stock',
+    featured: false,
+    createdAt: '2026-12-28T00:00:00Z',
+    updatedAt: '2026-12-28T00:00:00Z',
+  },
+  {
+    id: 'fish-004',
+    name: 'Bulk Pond Harvest African Catfish Crate (10 kg+)',
+    slug: 'bulk-pond-harvest-catfish-crate',
+    category: 'fishery',
+    fisheryType: 'pond-setup',
+    species: 'African Catfish (Clarias gariepinus)',
+    sizeGrade: 'Commercial Restaurant / Wholesale Grade',
+    packagingNote: 'Direct farm-gate pond harvest sorted by digital precision scale for hotels, pepper-soup spots & resellers.',
+    description: 'Direct pond-to-buyer wholesale supply of live African catfish harvested from our concrete aquaculture ponds and weighed on calibrated digital scales.',
+    price: 35000,
+    images: ['/images/catfish-pond.jpg'],
+    stockStatus: 'in-stock',
+    featured: false,
+    createdAt: '2026-12-28T00:00:00Z',
+    updatedAt: '2026-12-28T00:00:00Z',
+  },
+];
+
 export const allProducts: Product[] = [
   ...liveStockProducts,
   ...processedMeatProducts,
   ...cateringProducts,
   ...byProducts,
   ...equipmentProducts,
+  ...fisheryProducts,
 ];
 
 export const featuredProducts: Product[] = allProducts.filter((p) => p.featured);

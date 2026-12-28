@@ -12,8 +12,12 @@ export default function Footer() {
         <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'3rem', marginBottom:'3rem'}}>
           {/* Brand */}
           <div>
-            <div style={{display:'flex',alignItems:'center',gap:'0.5rem',marginBottom:'1rem'}}>
-              <span style={{fontSize:'2rem'}}>🐇</span>
+            <div style={{display:'flex',alignItems:'center',gap:'0.65rem',marginBottom:'1rem'}}>
+              <img
+                src="/images/danethicals-logo.jpg"
+                alt="Danethicals Limited Logo"
+                style={{width:46,height:46,borderRadius:'10px',objectFit:'cover',background:'#fff',border:'1px solid rgba(246,199,61,0.45)',flexShrink:0}}
+              />
               <span style={{fontFamily:"'Playfair Display',serif",fontSize:'1.75rem',fontWeight:800,letterSpacing:'0.05em'}}>
                 RABBIT<span style={{color:'var(--brand-gold)'}}>RY</span>
               </span>
@@ -51,6 +55,7 @@ export default function Footer() {
                 { href:'/shop?cat=catering', label:'Event Catering' },
                 { href:'/shop?cat=by-products', label:'Organic Farm Inputs' },
                 { href:'/shop?cat=equipment', label:'Cages & Equipment' },
+                { href:'/fishery', label:'Fishery (Catfish Farming & Sale)' },
                 { href:'/estimator', label:'Farm Estimator Tool' },
                 { href:'/guide', label:'Free Farming Guide (PDF)' },
                 { href:'/escrow', label:'Escrow Services' },

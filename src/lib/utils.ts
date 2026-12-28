@@ -43,6 +43,7 @@ export function formatCategoryLabel(category: string): string {
     'catering': 'Culinary & Event Catering',
     'by-products': 'By-Products & Farm Inputs',
     'equipment': 'Equipment & Fabrication',
+    'fishery': 'Fishery (Catfish Farming & Sale)',
   };
   return map[category] || category;
 }

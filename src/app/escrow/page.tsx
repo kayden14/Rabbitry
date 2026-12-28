@@ -53,42 +53,59 @@ export default function EscrowPage() {
               boxShadow: '0 20px 40px rgba(8,46,17,0.18)',
             }}
           >
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'rgba(246,199,61,0.18)',
-                border: '1px solid rgba(246,199,61,0.45)',
-                borderRadius: '30px',
-                padding: '5px 14px',
-                marginBottom: '1.1rem',
-              }}
-            >
-              <span
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '1rem' }}>
+              <img
+                src="/images/danethicals-logo.jpg"
+                alt="Danethicals Limited Official Logo"
                 style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  color: '#f6c73d',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  width: 72,
+                  height: 72,
+                  borderRadius: '14px',
+                  objectFit: 'cover',
+                  background: '#ffffff',
+                  border: '2px solid rgba(246,199,61,0.6)',
+                  flexShrink: 0,
                 }}
-              >
-                🔒 Approved Service of Danethicals Limited
-              </span>
+              />
+              <div>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: 'rgba(246,199,61,0.18)',
+                    border: '1px solid rgba(246,199,61,0.45)',
+                    borderRadius: '30px',
+                    padding: '5px 14px',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 800,
+                      color: '#f6c73d',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    🔒 Approved Service of Danethicals Limited
+                  </span>
+                </div>
+                <h1
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.85rem, 4vw, 2.75rem)',
+                    fontWeight: 900,
+                    color: '#ffffff',
+                    lineHeight: 1.2,
+                    marginBottom: 0,
+                  }}
+                >
+                  General Escrow Services
+                </h1>
+              </div>
             </div>
-            <h1
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(1.85rem, 4vw, 2.75rem)',
-                fontWeight: 900,
-                color: '#ffffff',
-                lineHeight: 1.2,
-                marginBottom: '0.9rem',
-              }}
-            >
-              General Escrow Services
-            </h1>
             <p
               style={{
                 color: 'rgba(255,255,255,0.88)',

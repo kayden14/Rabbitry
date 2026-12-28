@@ -16,6 +16,7 @@ const CATEGORIES: { id: ProductCategory | 'all'; label: string }[] = [
   { id: 'catering', label: 'Event Catering' },
   { id: 'by-products', label: 'Organic Farm Inputs' },
   { id: 'equipment', label: 'Equipment & Cages' },
+  { id: 'fishery', label: 'Fishery (Catfish)' },
 ];
 
 function ShopContent() {

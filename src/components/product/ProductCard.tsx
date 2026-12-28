@@ -18,6 +18,7 @@ function getCategoryBadge(cat: string) {
     'catering': { label: 'Event Catering', bg: '#fffbeb', color: '#92400e' },
     'by-products': { label: 'Organic Input', bg: '#f0fdf4', color: '#166534' },
     'equipment': { label: 'Fabrication', bg: '#f0f9ff', color: '#075985' },
+    'fishery': { label: 'Fishery · Catfish', bg: '#eff6ff', color: '#1d4ed8' },
   };
   return map[cat] || { label: cat, bg: '#f8fafc', color: '#334155' };
 }

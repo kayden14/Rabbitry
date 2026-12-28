@@ -8,7 +8,7 @@ import Footer from '@/components/layout/Footer';
 import { getProductBySlug, allProducts } from '@/data/products';
 import { useCartStore } from '@/lib/cart-store';
 import { formatNaira, WHATSAPP_NUMBER, PHONE_1 } from '@/lib/utils';
-import { LiveStockProduct, ProcessedMeatProduct, CateringProduct, ByProductItem, EquipmentProduct } from '@/types';
+import { LiveStockProduct, ProcessedMeatProduct, CateringProduct, ByProductItem, EquipmentProduct, FisheryProduct } from '@/types';
 import ProductCard from '@/components/product/ProductCard';
 import { useState, Suspense } from 'react';
 
@@ -72,6 +72,13 @@ function ProductSpecs({ product }: { product: ReturnType<typeof getProductBySlug
       if (p.dimensionsLWH) rows.push({ label: 'Dimensions (L×W×H)', value: p.dimensionsLWH });
       if (p.rabbitCapacity) rows.push({ label: 'Rabbit Capacity', value: `${p.rabbitCapacity} rabbits` });
       if (p.materialSpec) rows.push({ label: 'Material Specs', value: p.materialSpec });
+      break;
+    }
+    case 'fishery': {
+      const p = product as FisheryProduct;
+      rows.push({ label: 'Species', value: p.species });
+      if (p.sizeGrade) rows.push({ label: 'Size / Grade', value: p.sizeGrade });
+      if (p.packagingNote) rows.push({ label: 'Packaging & Delivery', value: p.packagingNote });
       break;
     }
   }
